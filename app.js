@@ -22,6 +22,15 @@
 
   function updateDisplay() {
     expressionDisplay.textContent = expression;
+    if (!justEvaluated && expression && /[+\-*/%^()]|sin|cos|tan|log|ln|sqrt/.test(expression)) {
+      try {
+        const preview = evaluateExpression(expression);
+        resultDisplay.textContent = preview;
+        return;
+      } catch {
+        // Incomplete expression while typing; keep previous result
+      }
+    }
     resultDisplay.textContent = lastResult;
   }
 
