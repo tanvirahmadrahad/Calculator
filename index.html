@@ -3,97 +3,135 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CalcPro — Modern Calculator</title>
+  <title>CalcPro — Modern Scientific & Standard Calculator</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main class="app-shell">
-    <section class="calculator" aria-label="Calculator">
-      <!-- Top Bar -->
-      <header class="calc-header">
-        <div class="brand">
-          <span class="brand-dot"></span>
-          <h1>CalcPro</h1>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="site-logo">
+        <span class="logo-badge">∑</span>
+        <div class="logo-text">
+          <span class="logo-title">CalcPro</span>
+          <span class="logo-sub">Smart Web Calculator</span>
         </div>
-        <div class="header-actions">
-          <button id="modeToggle" class="icon-btn" type="button" title="Toggle Scientific Mode" aria-pressed="false">
-            Sci
-          </button>
-          <button id="historyToggle" class="icon-btn" type="button" title="Toggle History" aria-expanded="false">
-            History
-          </button>
-          <button id="themeToggle" class="icon-btn" type="button" title="Toggle Theme" aria-label="Toggle dark or light theme">
-            ☀
-          </button>
+      </a>
+
+      <nav class="header-nav" aria-label="Primary">
+        <span class="nav-pill">No-Eval Safe Engine</span>
+        <button id="themeToggle" class="icon-btn theme-btn" type="button" title="Toggle Theme" aria-label="Toggle dark or light theme">
+          ☀
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="page-main">
+    <div class="app-shell">
+      <section class="calculator" aria-label="Calculator">
+        <!-- Calculator Top Bar -->
+        <div class="calc-header">
+          <div class="brand">
+            <span class="brand-dot"></span>
+            <h1>Standard &amp; Scientific</h1>
+          </div>
+          <div class="header-actions">
+            <button id="modeToggle" class="icon-btn" type="button" title="Toggle Scientific Mode" aria-pressed="false">
+              Sci
+            </button>
+            <button id="historyToggle" class="icon-btn" type="button" title="Toggle History" aria-expanded="false">
+              History
+            </button>
+          </div>
         </div>
-      </header>
 
-      <!-- Display -->
-      <div class="display-wrap">
-        <div id="expressionDisplay" class="expression" aria-live="polite"></div>
-        <div class="result-row">
-          <div id="resultDisplay" class="result" aria-live="polite">0</div>
-          <button id="copyBtn" class="copy-btn" type="button" title="Copy result" aria-label="Copy result">
-            Copy
-          </button>
+        <!-- Display -->
+        <div class="display-wrap">
+          <div id="expressionDisplay" class="expression" aria-live="polite"></div>
+          <div class="result-row">
+            <div id="resultDisplay" class="result" aria-live="polite">0</div>
+            <button id="copyBtn" class="copy-btn" type="button" title="Copy result" aria-label="Copy result">
+              Copy
+            </button>
+          </div>
         </div>
-      </div>
 
-      <!-- Scientific Keypad (collapsible) -->
-      <div id="scientificPad" class="sci-grid hidden" aria-hidden="true">
-        <button class="btn btn-sci" data-action="func" data-value="sin(">sin</button>
-        <button class="btn btn-sci" data-action="func" data-value="cos(">cos</button>
-        <button class="btn btn-sci" data-action="func" data-value="tan(">tan</button>
-        <button class="btn btn-sci" data-action="func" data-value="log(">log</button>
-        <button class="btn btn-sci" data-action="func" data-value="ln(">ln</button>
+        <!-- Scientific Keypad (collapsible) -->
+        <div id="scientificPad" class="sci-grid hidden" aria-hidden="true">
+          <button class="btn btn-sci" data-action="func" data-value="sin(">sin</button>
+          <button class="btn btn-sci" data-action="func" data-value="cos(">cos</button>
+          <button class="btn btn-sci" data-action="func" data-value="tan(">tan</button>
+          <button class="btn btn-sci" data-action="func" data-value="log(">log</button>
+          <button class="btn btn-sci" data-action="func" data-value="ln(">ln</button>
 
-        <button class="btn btn-sci" data-action="input" data-value="(">(</button>
-        <button class="btn btn-sci" data-action="input" data-value=")">)</button>
-        <button class="btn btn-sci" data-action="func" data-value="sqrt(">√</button>
-        <button class="btn btn-sci" data-action="operator" data-value="^">xʸ</button>
-        <button class="btn btn-sci" data-action="const" data-value="π">π</button>
-      </div>
+          <button class="btn btn-sci" data-action="input" data-value="(">(</button>
+          <button class="btn btn-sci" data-action="input" data-value=")">)</button>
+          <button class="btn btn-sci" data-action="func" data-value="sqrt(">√</button>
+          <button class="btn btn-sci" data-action="operator" data-value="^">xʸ</button>
+          <button class="btn btn-sci" data-action="const" data-value="π">π</button>
+        </div>
 
-      <!-- Main Keypad -->
-      <div class="btn-grid">
-        <button class="btn btn-util" data-action="clear">AC</button>
-        <button class="btn btn-util" data-action="delete">DEL</button>
-        <button class="btn btn-util" data-action="operator" data-value="%">%</button>
-        <button class="btn btn-op" data-action="operator" data-value="/">÷</button>
+        <!-- Main Keypad -->
+        <div class="btn-grid">
+          <button class="btn btn-util" data-action="clear">AC</button>
+          <button class="btn btn-util" data-action="delete">DEL</button>
+          <button class="btn btn-util" data-action="operator" data-value="%">%</button>
+          <button class="btn btn-op" data-action="operator" data-value="/">÷</button>
 
-        <button class="btn" data-action="input" data-value="7">7</button>
-        <button class="btn" data-action="input" data-value="8">8</button>
-        <button class="btn" data-action="input" data-value="9">9</button>
-        <button class="btn btn-op" data-action="operator" data-value="*">×</button>
+          <button class="btn" data-action="input" data-value="7">7</button>
+          <button class="btn" data-action="input" data-value="8">8</button>
+          <button class="btn" data-action="input" data-value="9">9</button>
+          <button class="btn btn-op" data-action="operator" data-value="*">×</button>
 
-        <button class="btn" data-action="input" data-value="4">4</button>
-        <button class="btn" data-action="input" data-value="5">5</button>
-        <button class="btn" data-action="input" data-value="6">6</button>
-        <button class="btn btn-op" data-action="operator" data-value="-">−</button>
+          <button class="btn" data-action="input" data-value="4">4</button>
+          <button class="btn" data-action="input" data-value="5">5</button>
+          <button class="btn" data-action="input" data-value="6">6</button>
+          <button class="btn btn-op" data-action="operator" data-value="-">−</button>
 
-        <button class="btn" data-action="input" data-value="1">1</button>
-        <button class="btn" data-action="input" data-value="2">2</button>
-        <button class="btn" data-action="input" data-value="3">3</button>
-        <button class="btn btn-op" data-action="operator" data-value="+">+</button>
+          <button class="btn" data-action="input" data-value="1">1</button>
+          <button class="btn" data-action="input" data-value="2">2</button>
+          <button class="btn" data-action="input" data-value="3">3</button>
+          <button class="btn btn-op" data-action="operator" data-value="+">+</button>
 
-        <button class="btn" data-action="negate">+/−</button>
-        <button class="btn" data-action="input" data-value="0">0</button>
-        <button class="btn" data-action="input" data-value=".">.</button>
-        <button class="btn btn-eq" data-action="equals">=</button>
-      </div>
-    </section>
+          <button class="btn" data-action="negate">+/−</button>
+          <button class="btn" data-action="input" data-value="0">0</button>
+          <button class="btn" data-action="input" data-value=".">.</button>
+          <button class="btn btn-eq" data-action="equals">=</button>
+        </div>
+      </section>
 
-    <!-- History Panel -->
-    <aside id="historyPanel" class="history-panel hidden" aria-label="Calculation History">
-      <div class="history-header">
-        <h2>History</h2>
-        <button id="clearHistoryBtn" class="icon-btn danger" type="button">Clear</button>
-      </div>
-      <ul id="historyList" class="history-list">
-        <li class="history-empty">No calculations yet</li>
-      </ul>
-    </aside>
+      <!-- Side Column: History + Shortcuts -->
+      <aside id="historyPanel" class="history-panel hidden" aria-label="Calculation History">
+        <div class="history-header">
+          <h2>History</h2>
+          <button id="clearHistoryBtn" class="icon-btn danger" type="button">Clear</button>
+        </div>
+        <ul id="historyList" class="history-list">
+          <li class="history-empty">No calculations yet</li>
+        </ul>
+        <div class="shortcuts-box">
+          <h3>Keyboard Shortcuts</h3>
+          <div class="shortcut-row"><span>Calculate</span><kbd>Enter</kbd></div>
+          <div class="shortcut-row"><span>Delete</span><kbd>Backspace</kbd></div>
+          <div class="shortcut-row"><span>Clear All</span><kbd>Esc</kbd></div>
+        </div>
+      </aside>
+    </div>
   </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>© 2026 <strong>CalcPro</strong> — Built with precision &amp; clean UI.</p>
+      <div class="footer-links">
+        <a href="https://github.com/tanvirahmadrahad/Calculator" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
 
   <script src="app.js"></script>
 </body>
