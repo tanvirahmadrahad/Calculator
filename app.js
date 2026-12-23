@@ -15,10 +15,28 @@
   let justEvaluated = false;
   let history = JSON.parse(localStorage.getItem("calcpro_history") || "[]");
 
-  // Theme initialization
+  // Theme & Accent initialization
   const savedTheme = localStorage.getItem("calcpro_theme") || "dark";
   document.documentElement.setAttribute("data-theme", savedTheme);
   themeToggle.textContent = savedTheme === "dark" ? "☀" : "🌙";
+
+  const savedAccent = localStorage.getItem("calcpro_accent") || "#4f8cff";
+  function applyAccent(color) {
+    document.documentElement.style.setProperty("--accent", color);
+    document.documentElement.style.setProperty("--accent-hover", color);
+    document.querySelectorAll(".accent-dot").forEach((dot) => {
+      dot.classList.toggle("active", dot.dataset.accent === color);
+    });
+  }
+  applyAccent(savedAccent);
+
+  document.querySelectorAll(".accent-dot").forEach((dot) => {
+    dot.addEventListener("click", () => {
+      const color = dot.dataset.accent;
+      localStorage.setItem("calcpro_accent", color);
+      applyAccent(color);
+    });
+  });
 
   function updateDisplay() {
     expressionDisplay.textContent = expression;
@@ -96,7 +114,12 @@
 
   function evaluateExpression(expr) {
     if (!expr.trim()) return "0";
-    const tokens = tokenize(expr);
+    // Smart percentage: e.g. 1500+15% -> 1500+(1500*15/100)
+    const smartExpr = expr.replace(
+      /(\d+(?:\.\d+)?)\s*([+\-])\s*(\d+(?:\.\d+)?)%/g,
+      (_, base, op, pct) => `${base}${op}(${base}*${pct}/100)`
+    );
+    const tokens = tokenize(smartExpr);
     const output = [];
     const ops = [];
 
